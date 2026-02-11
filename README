@@ -1,0 +1,27 @@
+The application is MedSynthesis. A full agentic workflow.
+
+Features Implemented:
+Agentic Architecture:
+
+Peer Review Agent: Simulates a rigorous medical researcher searching for academic consensus.
+Public Discourse Agent: Simulates a social sentiment analyst looking at popular opinion and viral trends.
+Synthesis Agent: Merges these two perspectives based on your "Consensus Balance" slider setting.
+Visual Flow:
+
+The interface follows a Subway Map design language (colored lines, station markers).
+Real-time Animation: You'll see the query split into two "tracks" (Blue for Peer Review, Red for Public) and then merge into a final "Synthesis Terminal" (Yellow).
+Polling: The frontend automatically polls the backend to update the "stations" as the agents complete their work.
+Backend Logic:
+
+The system uses an asynchronous job queue pattern (simulated) to run the agents in parallel.
+Database persistence ensures you can revisit the journey of previous queries.
+How to Use:
+Enter a medical topic (e.g., "Is intermittent fasting effective?").
+Adjust the Consensus Balance slider:
+Left (0): Strictly scientific/medical.
+Right (100): Strictly popular opinion/experience.
+Middle (50): A balanced synthesis.
+Click "Start Synthesis" and watch the agents work through the subway map.
+The database has been seeded with two examples (one completed, one in progress) so you can see the UI states immediately.
+
+Note: Since this is using real AI models, processing might take 10-20 seconds per query. The UI will show "Processing Station..." animations during this time.

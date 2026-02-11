@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Base Theme - Dark Subway Aesthetic */
+  --background: 0 0% 7%;      /* #121212 Very Dark Grey */
+  --foreground: 0 0% 100%;    /* White text */
+  
+  --card: 0 0% 12%;           /* #1f1f1f Lighter Grey for cards */
+  --card-foreground: 0 0% 100%;
+  
+  --popover: 0 0% 12%;
+  --popover-foreground: 0 0% 100%;
+  
+  --primary: 0 0% 100%;       /* White primary actions */
+  --primary-foreground: 0 0% 0%;
+  
+  --secondary: 0 0% 20%;      /* Dark Grey secondary */
+  --secondary-foreground: 0 0% 100%;
+  
+  --muted: 0 0% 20%;
+  --muted-foreground: 0 0% 60%;
+  
+  --accent: 0 0% 25%;
+  --accent-foreground: 0 0% 100%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 0 0% 25%;
+  --input: 0 0% 25%;
+  --ring: 0 0% 100%;
+
+  --radius: 0.5rem;
+
+  /* NYC Subway Colors */
+  --subway-blue: 216 100% 33%;   /* #0039A6 - A/C/E Lines */
+  --subway-red: 358 85% 56%;     /* #EE352E - 1/2/3 Lines */
+  --subway-yellow: 48 96% 51%;   /* #FCCC0A - N/Q/R/W Lines */
+  --subway-green: 140 100% 30%;  /* #00933C - 4/5/6 Lines */
+  --subway-orange: 28 100% 50%;  /* #FF6319 - B/D/F/M Lines */
+  --subway-slate: 0 0% 50%;      /* #808080 - L Line */
+
+  /* Font */
+  --font-sans: 'Inter', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans;
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+      linear-gradient(to bottom, #121212 0%, #000000 100%);
+    min-height: 100vh;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+/* Custom Scrollbar for the dark theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #121212; 
+}
+::-webkit-scrollbar-thumb {
+  background: #333; 
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #444; 
+}
+
+/* Animation utilities */
+.animate-pulse-subway {
+  animation: pulse-subway 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-subway {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
